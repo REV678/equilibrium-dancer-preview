@@ -1,0 +1,1 @@
+l(\"[data-page]\").forEach(x=>x.classList.toggle(\"active\",x.dataset.page===\"subjects\")"], [0, 221]]
