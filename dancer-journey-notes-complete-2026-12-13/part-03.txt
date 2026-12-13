@@ -1,0 +1,19 @@
+}
+/* Keep the compact top brand in place and show the original background mark behind the dancer. */
+.hero{display:none}
+.top{position:relative;z-index:2}
+.reference-dancer{z-index:0}
+.hero-logo{display:block;position:fixed;z-index:-1;top:48%;right:calc(-1 * min(12vw, 120px));width:min(80vw, 900px);transform:translateY(-50%);opacity:.27;filter:none;pointer-events:none}
+@media(max-width:650px){.hero-logo{width:95vw;right:-14vw;top:40%;opacity:.27}}
+/* Transparent registration panel in the floor space beneath the background mark. */
+.shell{position:relative}
+.join-box{position:absolute;z-index:2;right:clamp(22px,6vw,88px);bottom:70px;width:min(310px,calc(100% - 44px));padding:18px;border:1px solid rgba(255,255,255,.27);border-radius:14px;background:rgba(9,19,25,.20);box-shadow:0 12px 32px #0002;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.join-box h2{margin:0 0 12px;font:600 17px var(--font-body);color:#fff}
+.join-box label{display:block;font-size:11px;color:#f4f7f8;margin:9px 0 5px}
+.join-box input{display:block;width:100%;padding:9px 10px;color:#fff;font:13px var(--font-body);border:1px solid rgba(255,255,255,.34);border-radius:8px;background:rgba(0,0,0,.17);outline:none}
+.join-box input:focus{border-color:#fff}.join-box input::placeholder{color:rgba(255,255,255,.67)}
+.register-join,.google-join{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:37px;padding:8px 9px;border:1px solid rgba(255,255,255,.48);border-radius:8px;background:rgba(255,255,255,.14);color:#fff;font:600 12px var(--font-body)}
+.register-join{margin-top:13px}.google-join:hover,.register-join:hover{background:rgba(255,255,255,.23)}.google-g{font-size:16px;font-weight:800;color:#fff}.join-or{display:flex;align-items:center;gap:9px;margin:10px 0;color:rgba(255,255,255,.8);font-size:10px}.join-or:before,.join-or:after{content:'';height:1px;flex:1;background:rgba(255,255,255,.25)}.join-note{margin:9px 0 0;color:#dae4e8;font-size:10px;line-height:1.4}
+@media(max-width:650px){.shell{min-height:max(100svh,760px)}.join-box{right:22px;bottom:58px;width:min(300px,calc(100% - 44px));padding:14px}.join-box h2{font-size:15px}}
+@media(max-height:650px) and (min-width:651px){.shell{min-height:760px}}
+</style></head><body><img class="scene" src="data:image/webp;base64,UklGRopMAABXRUJQVlA4IH5MAABQlQKdASqwBJ4CPqFQn00mMTQuIxPKUoAUCWluc665slWfxdFw/7R521hKi4nT6c5AWj3/0xdg/k+JZ6Z/oumg/4fC98P6hnmQ5wFJLz159nJRZ3BhP//RVc4yuxh+M4/f6IPj3/F5G/L3/D/e+49/7bQ/tPFL+3fzzLhHi+8QMwLcALuN9HeFyBBvaErdbEXQk4FvlxcyVusS/HLB0/EoXenBXl+p8xiD2ML/TBP+c1C9Xh9tJGCTBh7n+fa5kP70ymmgjv4BzE09lcmZBWixoHF+0+vNq80Di/ae2q6qInfTxUM791KcI4B9qOu852iTmxjsHi9pe5HaNDICSkV+8mKDX3Z9jwJ1/y0QzsPUXirvUyM+F5lQp7t/kD2LXEaEgADn3rf5eQ0si7wKVX2A+XDWXdr+onuG9x4C3dhifgGyT8UaS9zBjlxf4CGnqcaE+7t+WTWitv/RUusQTcAUM5UINse3+wW/qk5TTJd1zSYKgZUVSR6IKUGV6NXJDGz8avNq80FcJ5X9Gty4TOlfC72xLd+XVuGAAsMtF88s1105Iofqg+MZ3Alkwmf/6TegtFQnS1ubsURLc0oNDnLKiIbNi4N3bSiYxavJ8bvrNcfkFElggvfLKebDe6OsCCVRB7IC+qYEYY3EPK2OD+sO/
