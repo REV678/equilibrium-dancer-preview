@@ -1,0 +1,15 @@
+ers[item.id]||[]).includes(index):answers[item.id]===index;input.addEventListener('change',()=>{if(item.multiple){answers[item.id]=Array.from(options.querySelectorAll('input:checked')).map(x=>Number(x.value))}else answers[item.id]=index});label.append(input,text('span',option));options.append(label)});field.append(options);root.append(field)});window.scrollTo(0,0)}
+function start(){profileName=byId('join-name').value.trim();profileEmail=byId('join-email').value.trim();shell.classList.add('assessment-screen-hidden');drawer.classList.remove('opened');overlay.classList.remove('opened');view.hidden=false;step=0;render();byId('assessment-title').focus()}
+function home(){view.hidden=true;shell.classList.remove('assessment-screen-hidden');window.scrollTo(0,0);byId('join-name').focus()}
+byId('assessment-home').addEventListener('click',home);byId('quiz-previous').addEventListener('click',()=>{if(step>0){step--;render()}});
+byId('profile-photo').addEventListener('change',e=>{const file=e.target.files&&e.target.files[0],img=byId('photo-preview'),msg=byId('photo-message');if(photoObject){URL.revokeObjectURL(photoObject);photoObject=null}photoUrl='';img.hidden=true;msg.textContent='';if(!file)return;if(!file.type.startsWith('image/')){msg.textContent='Please choose an image.';e.target.value='';return}const reader=new FileReader();reader.onload=()=>{photoUrl=String(reader.result);img.src=photoUrl;img.hidden=false};reader.onerror=()=>{msg.textContent='Could not load this image. Please try another.'};reader.readAsDataURL(file)});
+byId('quiz-next').addEventListener('click',e=>{const missing=sections[step].questions.filter(item=>answers[item.id]===undefined||(item.multiple&&!answers[item.id].length));if(missing.length){byId('quiz-error').textContent='Please answer all three questions before continuing.';return}if(step<sections.length-1){step++;render()}else result()});
+function result(){
+ const scoreQuestions=sections.flatMap(s=>s.questions).filter(q=>q.score),avg=scoreQuestions.reduce((sum,item)=>sum+answers[item.id],0)/scoreQuestions.length;
+ const names=['Novice','Amateur','Intermediate','Advanced','Pro'],tier=names[Math.min(4,Math.floor(avg/0.8))];
+ const result=byId('quiz-result');result.replaceChildren();
+ result.append(text('p','DANCER PROFILE · PREVIEW','assessment-kicker'),text('h1','Your journey starts here'));
+ const summary=document.createElement('div');summary.className='profile-summary';
+ if(photoUrl){const img=document.createElement('img');img.src=photoUrl;img.alt='Your chosen profile photo';summary.append(img)}
+ const who=document.createElement('div');who.append(text('h2',profileName||'Dancer'),text('p',profileEmail));summary.append(who);result.append(summary);
+ const rank=document.createElement('div');rank.className='rank-box';rank.append(text('p','SUGGESTED STARTING LEVEL','assessment-kicker'),text('strong',tier),text('p','A self-reported estimate, not a final rank. A practical assessment can confirm your level.','result-note'));result.append(ran
