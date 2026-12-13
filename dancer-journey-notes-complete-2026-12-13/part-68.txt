@@ -1,0 +1,15 @@
+ journey-options';
+const detail=document.createElement('div');detail.className='growth-detail journey-detail';detail.setAttribute('aria-live','polite');
+function showJourneyIndex(){choices.hidden=false;detail.replaceChildren();detail.append(text('strong','Choose a section to explore'),text('p','These learning ideas are a working draft based on your dance notes. They are not a formal syllabus or assessment.'));const link=document.createElement('a');link.className='choreo-link';link.href='https://canva.link/4fr3lpmwiidpwov';link.target='_blank';link.rel='noopener noreferrer';link.textContent='Open Choreo Connect ↗';detail.append(link)}
+function showJourney(item){choices.hidden=true;detail.replaceChildren();const label=text('p','DRAFT GUIDANCE · '+item.name.toUpperCase(),'journey-draft');const title=text('strong',item.name);const intro=text('p',item.intro);const heading=text('h3','Explore');const list=document.createElement('ol');item.steps.forEach(step=>list.append(text('li',step)));const prompt=document.createElement('p');prompt.className='journey-practice';prompt.textContent=item.practice;const back=text('button','← Back to sections','journey-back');back.type='button';back.addEventListener('click',showJourneyIndex);detail.append(label,title,intro,heading,list,prompt,back)}
+journeys.forEach(item=>{const button=document.createElement('button');button.type='button';button.className='growth-choice journey-tile';button.setAttribute('aria-label',item.name+': '+item.summary);button.append(text('strong',item.name),text('span',item.summary));button.addEventListener('click',()=>showJourney(item));choices.append(button)});
+paths.append(choices,detail);result.append(paths);showJourneyIndex();
+ result.append(text('p','The level is a draft based on seven self-rated style, technique and musicality answers. Experience and performance history are context, not scored. Scoring and boundaries still need review.','result-note'));
+ const controls=document.createElement('div');controls.className='assessment-controls';const back=text('button','Review answers','quiz-previous');back.type='button';back.addEventListener('click',()=>{step=4;render()});const done=text('button','Back to dashboard','quiz-next');done.type='button';done.addEventListener('click',home);controls.append(back,done);result.append(controls);byId('quiz-page').hidden=true;result.hidden=false;window.scrollTo(0,0)
+}
+byId('register-preview').addEventListener('click',()=>{const n=byId('join-name'),m=byId('join-email');if(!n.reportValidity()||!m.reportValidity())return;start()});
+})();
+</script>
+<style>
+/* Expanded dancer journey — scoped to the assessment result; source dashboard stays untouched. */
+.journey-options[hidden]{display:none}.journey-options{grid-template-columns:repeat(2,minmax(0,1fr));margin:14px 0}.journey-options .journey-tile{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;gap:6px;min-height:86px;padding:15px}.journey-tile strong{font-size:14px
